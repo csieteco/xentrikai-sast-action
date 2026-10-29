@@ -103,7 +103,7 @@ npm run build
 
 ### Publicar una versión
 
-1. Actualizar `version` en `package.json`, correr `npm run build` y mergear a `main`.
-2. Crear el release `vX.Y.Z` desde `main` en GitHub.
+1. Actualizar `version` en `package.json`, correr `npm run build` y mergear a `master`.
+2. Crear el release `vX.Y.Z` desde `master` en GitHub.
 3. Subir la referencia en el backend de la plataforma: QA la toma desde `develop` y PROD desde el
    release.
