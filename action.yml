@@ -1,0 +1,35 @@
+name: Xentrikai SAST IA
+# Cambiar el nombre cambia la URL en el Marketplace
+description: >
+  Analiza el diff de cada pull request con el SAST con IA de Xentrikai, comenta el resultado en el
+  pull request y falla el check si hay vulnerabilidades que bloquean el merge.
+
+branding:
+  icon: shield
+  color: orange
+inputs:
+  token:
+    description: Token del pipeline que entrega la plataforma. Guárdalo en el secreto XENTRIKAI_PIPELINE_TOKEN.
+    required: true
+  api-url:
+    description: URL del API de pipeline del ambiente (QA o PROD) que generó el token.
+    required: true
+  github-token:
+    description: Token para leer el diff y comentar en el pull request.
+    required: false
+    default: ${{ github.token }}
+  fail-open:
+    description: Si es "true", los errores de la plataforma dejan un warning en vez de fallar el check.
+    required: false
+    default: "false"
+  poll-seconds:
+    description: Segundos entre cada consulta del estado del análisis.
+    required: false
+    default: "10"
+  timeout-minutes:
+    description: Minutos máximos de espera del análisis.
+    required: false
+    default: "15"
+runs:
+  using: node24
+  main: dist/index.js
