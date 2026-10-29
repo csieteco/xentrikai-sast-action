@@ -75,7 +75,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Análisis SAST con IA
-        uses: csieteco/xentrikai-sast-action@v1.0.0
+        uses: csieteco/xentrikai-sast-action@v1.0.1
         with:
           token: ${{ secrets.XENTRIKAI_PIPELINE_TOKEN }}
           api-url: https://<host-del-ambiente>/vulnerability/v1/pipeline
@@ -226,3 +226,7 @@ El CI falla si `dist/index.js` no coincide con lo que genera `npm run build` des
    queda fijo al publicarlo.
 3. Subir la referencia en el backend de la plataforma: QA la toma desde `develop` y PROD desde el
    release del backend.
+
+## Licencia
+
+[MIT](LICENSE).
