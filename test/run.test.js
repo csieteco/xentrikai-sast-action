@@ -210,6 +210,46 @@ describe('run', () => {
     });
   }
 
+  for (const action of ['opened', 'synchronize', 'reopened']) {
+    it(`given a draft pull request (${action}) when the action runs then it skips the analysis`, async () => {
+      const deps = scenario({ action, pullRequest: { ...PULL_REQUEST, draft: true } });
+
+      await run(deps);
+
+      const { result } = deps;
+      assert.deepEqual(result.requests, []);
+      assert.deepEqual(result.calls, []);
+      assert.deepEqual(result.failed, []);
+      assert.deepEqual(result.infos, ['El pull request está en draft: se analiza cuando esté listo para revisión.']);
+    });
+  }
+
+  it('given a pull request marked ready for review when the action runs then it analyzes it', async () => {
+    const deps = scenario({
+      action: 'ready_for_review',
+      pullRequest: { ...PULL_REQUEST, draft: false },
+      responses: [finished({ status: 'PASSED', report_markdown: 'ok' })],
+    });
+
+    await run(deps);
+
+    assert.deepEqual(deps.result.requests.map(({ url }) => url), [`${API_URL}/ci/runs`]);
+  });
+
+  it('given a draft pull request that closes when the action runs then it still reports the closure', async () => {
+    const deps = scenario({
+      action: 'closed',
+      pullRequest: { ...PULL_REQUEST, draft: true, merged: false },
+      responses: [{ status: 200, body: { ok: true, record: { closed_vulnerabilities: [] } } }],
+    });
+
+    await run(deps);
+
+    assert.deepEqual(deps.result.requests.map(({ url, body }) => [url, body]), [
+      [`${API_URL}/ci/pull-requests/42/close`, { merged: false }],
+    ]);
+  });
+
   it('given the closure cannot be reported when the pull request closes then it only warns', async () => {
     const deps = scenario({ action: 'closed', responses: [{ status: 500, body: {} }] });
 

@@ -68,8 +68,10 @@ Para que el check bloquee el merge, márcalo como obligatorio en la protección 
 5. Al cerrar el pull request avisa a la plataforma. Si se cerró sin merge, la plataforma cierra sus
    vulnerabilidades.
 
-Los pull requests en draft no se analizan. Los que vienen de forks tampoco, porque GitHub no les
-entrega el secreto.
+Los pull requests en draft no se analizan: el análisis corre al marcarlos "Ready for review" y en
+cada push posterior, siempre sobre el diff completo contra la rama destino. El `if:` del job evita
+que el job arranque, y la Action aplica la misma regla por si alguien lo quita del workflow. Los
+pull requests que vienen de forks tampoco se analizan, porque GitHub no les entrega el secreto.
 
 ## Versiones
 

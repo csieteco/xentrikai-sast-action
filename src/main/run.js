@@ -40,6 +40,10 @@ export async function run({ core, github, context, fetch, sleep = wait, now = Da
     }
     return;
   }
+  if (pr.draft) {
+    core.info('El pull request está en draft: se analiza cuando esté listo para revisión.');
+    return;
+  }
 
   const pollMs = Number(core.getInput('poll-seconds')) * 1000;
   const deadline = now() + Number(core.getInput('timeout-minutes')) * 60000;
