@@ -1,6 +1,6 @@
 {
   "name": "xentrikai-sast-action",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "GitHub Action del SAST con IA de Xentrikai para pull requests.",
   "type": "module",
